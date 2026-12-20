@@ -248,7 +248,4 @@ Rules:
 // ==========================================
 // START SERVER
 // ==========================================
-
-app.listen(5000, () => {
-  console.log("TrustLens OpenRouter backend running on port 5000");
-});
+export default app;
