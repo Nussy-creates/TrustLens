@@ -1,0 +1,171 @@
+.navbar {
+  height: 80px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #080d1b;
+  border-bottom: 1px solid #192b4b;
+  position: relative;
+  z-index: 10;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 23px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 37px;
+  filter: drop-shadow(0 0 8px #258dff);
+}
+
+.navbar-links {
+  display: flex;
+  gap: 35px;
+}
+
+.navbar-links a {
+  color: #b6c3df;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.navbar-links a:hover {
+  color: #65caff;
+}
+
+.navbar-button {
+  padding: 13px 22px;
+  border-radius: 30px;
+  background: #5145ed;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navbar-button:hover {
+  background: #287fff;
+}
+
+/* OPENING LOGO SCREEN */
+
+.logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #102e65 0%, #080d1b 65%);
+  animation: introBackground 2.4s ease forwards;
+}
+
+.intro-content {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  animation: logoExpand 2.4s ease forwards;
+}
+
+.intro-shield {
+  width: 145px;
+  filter: drop-shadow(0 0 15px #168fff) drop-shadow(0 0 35px #176dff);
+}
+
+.intro-content h1 {
+  margin: 18px 0 5px;
+  color: white;
+  font-size: 55px;
+  letter-spacing: -2px;
+}
+
+.intro-content p {
+  color: #65caff;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+
+/* NAVBAR REVEAL */
+
+.navbar-logo {
+  opacity: 0;
+}
+
+.intro-done .navbar-logo {
+  animation: navbarReveal 0.7s ease forwards;
+}
+
+@keyframes logoExpand {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  65% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.25) translateY(-100px);
+  }
+}
+
+@keyframes introBackground {
+  0%,
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes navbarReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 0 18px;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-button {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .intro-content h1 {
+    font-size: 42px;
+  }
+
+  .intro-shield {
+    width: 115px;
+  }
+}

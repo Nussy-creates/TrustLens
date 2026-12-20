@@ -1,0 +1,19 @@
+main {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+main h1 {
+  font-size: 64px;
+  margin-bottom: 12px;
+}
+
+main p {
+  color: #aab2c5;
+  font-size: 18px;
+}
