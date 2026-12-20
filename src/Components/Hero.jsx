@@ -109,13 +109,16 @@ export default function Hero() {
     setMessageResult(null);
 
     try {
-      const response = await fetch("http://localhost:5000/api/investigate", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://trustlens-api-wine.vercel.app/api/investigate",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ message }),
         },
-        body: JSON.stringify({ message }),
-      });
+      );
 
       const data = await response.json();
 
@@ -142,13 +145,16 @@ export default function Hero() {
     setLinkResult(null);
 
     try {
-      const response = await fetch("http://localhost:5000/api/check-link", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://trustlens-api-wine.vercel.app/api/check-link",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ url }),
         },
-        body: JSON.stringify({ url }),
-      });
+      );
 
       const data = await response.json();
 
